@@ -1,38 +1,474 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif; /* DoorDash-like font */
+  overflow: hidden; /* Prevent scrolling for full-screen map */
+}
+
 .App {
-  text-align: center;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  background: #000; /* Fallback if map fails */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+/* Full Navbar for Heading */
+.app-navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.3); /* Darker transparent (black tint) */
   color: white;
+  padding: 15px 20px;
+  text-align: center;
+  backdrop-filter: blur(20px); /* Strong blur for glass effect */
+  -webkit-backdrop-filter: blur(20px); /* Safari support */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+  transition: all 0.3s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.app-navbar h1 {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin: 0;
 }
 
-@keyframes App-logo-spin {
+/* Toggle Card - Same Size/Style as Zone Panel */
+.toggle-card {
+  position: absolute;
+  top: 80px; /* Below navbar */
+  right: 20px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  max-width: 300px; /* Same as zone-panel */
+  animation: slideIn 0.3s ease-out;
+  font-weight: 500;
+  width: fit-content;
+}
+
+.toggle-card p {
+  margin-bottom: 10px;
+  text-align: center;
+  color: #555;
+  font-size: 0.9em;
+}
+
+.toggle-buttons {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+}
+
+.toggle-buttons button {
+  flex: 1;
+  padding: 10px 12px; /* Adjusted for card size */
+  border: none;
+  border-radius: 8px;
+  background: rgba(217, 63, 63, 0.2); /* Light red base */
+  color: #d93f3f;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 0.85em;
+  font-weight: 500;
+  border: 1px solid rgba(217, 63, 63, 0.3);
+}
+
+.toggle-buttons button:hover {
+  background: rgba(217, 63, 63, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(217, 63, 63, 0.2);
+}
+
+.toggle-buttons button.active {
+  background: rgba(217, 63, 63, 0.8); /* Red tint for active */
+  border-color: rgba(217, 63, 63, 0.5);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(217, 63, 63, 0.3);
+}
+
+.app-main {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+.map-container {
+  height: 100vh !important;
+  width: 100vw !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Overlay Panels */
+.overlay-panel {
+  position: absolute;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  max-width: 300px;
+  animation: slideIn 0.3s ease-out;
+  font-weight: 500;
+}
+
+@keyframes slideIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(-10px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zone-panel {
+  top: 120px; /* UPDATED: Below navbar + toggle card */
+  left: 20px; /* Left margin matching header's right */
+}
+
+.orders-panel {
+  top: 200px; /* Space below header/zone */
+  right: 20px; /* Right-aligned, below header */
+  max-width: 250px; /* Slightly narrower to fit */
+}
+
+.status-panel {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  max-width: 400px;
+}
+
+/* Modal for Live Order Popup */
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 350px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  font-family: "Inter", sans-serif;
+}
+
+.modal-content h3 {
+  margin-bottom: 10px;
+  color: #333;
+  font-weight: 600;
+}
+
+.modal-content p {
+  margin-bottom: 15px;
+  color: #666;
+}
+
+section h3 {
+  margin-bottom: 10px;
+  font-size: 1.1em;
+  color: #333;
+  font-weight: 600;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin: 5px 0;
+  border: none;
+  border-radius: 8px;
+  background: #d93f3f; /* DoorDash red */
+  color: white;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  background: #c32e2e;
+}
+
+p {
+  margin: 5px 0;
+  color: #555;
+  font-size: 0.9em;
+}
+
+em {
+  color: #ff6b6b;
+  font-style: italic;
+}
+
+/* Tablet Responsiveness (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .app-navbar {
+    padding: 12px 20px;
+  }
+  .app-navbar h1 {
+    font-size: 1.4em;
+  }
+  .toggle-card {
+    max-width: 280px;
+    top: 70px;
+    right: 15px;
+  }
+  .zone-panel {
+    max-width: 280px;
+    left: 15px;
+    top: 110px;
+  }
+  .orders-panel {
+    right: 15px + 320px + 15px; /* Adjust for header */
+    max-width: 220px;
+  }
+}
+
+/* Mobile Large (481px - 768px) */
+@media (max-width: 768px) and (min-width: 481px) {
+  .app-navbar {
+    padding: 10px 15px;
+  }
+  .app-navbar h1 {
+    font-size: 1.3em;
+  }
+  .toggle-card {
+    max-width: 260px; /* Smaller */
+    padding: 12px; /* Reduced padding */
+    top: 70px;
+    right: 15px;
+    font-size: 0.95em; /* Slightly smaller text */
+  }
+  .toggle-card p {
+    font-size: 0.85em;
+  }
+  .toggle-buttons button {
+    padding: 8px 10px;
+    font-size: 0.9em;
+  }
+  .zone-panel {
+    max-width: 260px; /* Smaller */
+    padding: 12px; /* Reduced padding */
+    top: 110px !important;
+    left: 15px !important;
+    font-size: 0.95em; /* Slightly smaller text */
+  }
+  .zone-panel h3 {
+    font-size: 1em;
+  }
+  .zone-panel button {
+    padding: 10px;
+    font-size: 0.95em;
+  }
+  .orders-panel {
+    top: 220px !important;
+    right: 15px !important;
+    max-width: 220px;
+    padding: 12px;
+  }
+  .orders-panel h3 {
+    font-size: 1em;
+  }
+  .orders-panel button {
+    padding: 10px;
+    font-size: 0.95em;
+  }
+  .status-panel {
+    max-width: 350px;
+  }
+}
+
+/* Mobile Small (up to 480px) - Enhanced Stacking & Smaller Sizes */
+@media (max-width: 480px) {
+  .app-navbar {
+    padding: 8px 10px;
+  }
+  .app-navbar h1 {
+    font-size: 1.2em;
+  }
+  .toggle-card {
+    max-width: 200px; /* Much smaller */
+    padding: 10px; /* Reduced padding */
+    top: 60px;
+    right: 10px;
+    font-size: 0.85em; /* Smaller text */
+  }
+  .toggle-card p {
+    font-size: 0.8em;
+  }
+  .toggle-buttons {
+    gap: 6px;
+  }
+  .toggle-buttons button {
+    padding: 6px 8px;
+    font-size: 0.8em;
+  }
+  .zone-panel {
+    max-width: 200px; /* Much smaller */
+    padding: 10px; /* Reduced padding */
+    top: 100px !important; /* Adjusted for smaller navbar/toggle */
+    left: 10px !important;
+    font-size: 0.85em; /* Smaller text */
+  }
+  .zone-panel h3 {
+    font-size: 0.95em;
+  }
+  .zone-panel button {
+    padding: 8px;
+    font-size: 0.85em;
+  }
+  .zone-panel p {
+    font-size: 0.8em;
+  }
+  .orders-panel {
+    top: 180px !important; /* Closer stack, smaller gap */
+    right: auto !important;
+    left: 10px !important;
+    width: calc(100vw - 20px); /* Full width minus margins */
+    max-width: none;
+    padding: 10px; /* Reduced padding */
+    font-size: 0.85em;
+  }
+  .orders-panel h3 {
+    font-size: 0.95em;
+  }
+  .orders-panel button {
+    padding: 8px;
+    font-size: 0.85em;
+  }
+  .orders-panel p {
+    font-size: 0.8em;
+  }
+  .status-panel {
+    bottom: 10px;
+    font-size: 0.75em;
+    max-width: calc(100vw - 20px);
+    padding: 10px;
+  }
+  .modal-content {
+    max-width: calc(100vw - 40px);
+    padding: 15px;
+    margin: 20px 10px;
+  }
+  .modal-content h3 {
+    font-size: 1.1em;
+  }
+  .modal-content p {
+    font-size: 0.85em;
+  }
+}
+
+/* Extra Small Screens (up to 320px) */
+@media (max-width: 320px) {
+  .app-navbar {
+    padding: 6px 8px;
+  }
+  .app-navbar h1 {
+    font-size: 1.1em;
+  }
+  .toggle-card {
+    max-width: 160px; /* Very small */
+    padding: 8px; /* Minimal padding */
+    top: 50px;
+    right: 5px;
+    font-size: 0.8em;
+  }
+  .toggle-card p {
+    font-size: 0.75em;
+  }
+  .toggle-buttons button {
+    padding: 5px 6px;
+    font-size: 0.75em;
+  }
+  .zone-panel {
+    max-width: 160px; /* Very small */
+    padding: 8px; /* Minimal padding */
+    top: 90px !important;
+    left: 5px !important;
+    font-size: 0.8em;
+  }
+  .zone-panel h3 {
+    font-size: 0.9em;
+  }
+  .zone-panel button {
+    padding: 6px;
+    font-size: 0.8em;
+  }
+  .zone-panel p {
+    font-size: 0.75em;
+  }
+  .orders-panel {
+    top: 150px !important; /* Tighter stack */
+    left: 5px !important;
+    width: calc(100vw - 10px);
+    padding: 8px; /* Minimal padding */
+    font-size: 0.8em;
+  }
+  .orders-panel h3 {
+    font-size: 0.9em;
+  }
+  .orders-panel button {
+    padding: 6px;
+    font-size: 0.8em;
+  }
+  .orders-panel p {
+    font-size: 0.75em;
+  }
+  .status-panel {
+    font-size: 0.7em;
+    padding: 8px;
+  }
+  .modal-content {
+    padding: 12px;
+    margin: 10px 5px;
+  }
+  .modal-content h3 {
+    font-size: 1em;
+  }
+  .modal-content p {
+    font-size: 0.8em;
   }
 }
