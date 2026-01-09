@@ -21,7 +21,6 @@ L.Icon.Default.mergeOptions({
   shadowUrl: markerShadow,
 });
 
-// Custom Car Icon (inline SVG data URI - simple car shape, reliable no external load)
 const carSvg = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="red">
   <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 .99-.45.99-.99L6 18h12v2.01c0 .54.44.99.99.99h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.04 3H5.81l1.04-3zM19 17H5v-1h14v1z"/>
@@ -43,6 +42,7 @@ const MapUpdater = ({ targetLocation, carPosition, isAnimating }) => {
         duration: 1,
       });
     }
+
     // Animate car if moving
     if (isAnimating) {
       const interval = setInterval(() => {
@@ -65,8 +65,12 @@ const MapView = ({
   isAnimating,
 }) => {
   // Simulated locations (lat/lng for SF area)
-  const peakArea = [37.7749, -122.4194]; // Downtown Peak
-  const restaurant = [37.762, -122.48]; // Sunset District
+
+  // Downtown Peak
+  const peakArea = [37.7749, -122.4194];
+
+  // Sunset District
+  const restaurant = [37.762, -122.48];
   const defaultCenter = [37.7749, -122.4194];
 
   // Simulated route paths
