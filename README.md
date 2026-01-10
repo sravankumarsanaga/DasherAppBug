@@ -1,8 +1,3 @@
-<<<<<<< HEAD
-# DasherBug
-Doordash Dasher App Navigation Bug 
-
-# DoorDash Dasher Navigation Bug Prototype
 A React-based interactive prototype demonstrating a navigation bug in the DoorDash Dasher app and its fix. Built to simulate peak zone selection, order acceptance, and route updates using Leaflet for free mapping. Toggle between "Before Fix" (buggy) and "After Fix" (working) modes to see the difference.
 
 # Table of Contents
@@ -24,7 +19,7 @@ This prototype replicates the DoorDash Dasher app's navigation flow:
 Problem: When a dasher heads to a peak pay zone and accepts an off-zone order, the route stays locked on the zone.
 Solution: Reactive state updates in React ensure the route pivots to the order location.
 
- # Live Demo:
+Live Demo: Deployed on Vercel/Netlify? (Deploy your own via npm run build).
 
 # Features
 Full-Screen Map: Interactive OpenStreetMap via Leaflet with car animation and route polylines.
@@ -35,18 +30,16 @@ Responsive UI: Glassmorphism cards; stacks on mobile (tested 320px+).
 No API Key Needed: Free mapping; inline SVG car icon.
 
 # Demo
-Before Fix (Buggy)
 
+# Before Fix (Buggy)
 Select zone → Car heads to Downtown Peak.
 Accept order → Route stays on peak; car doesn't redirect.
 
-After Fix (Working)
-
+# After Fix (Working)
 Select zone → Car heads to Downtown Peak.
 Accept order → Route updates to Sunset District; car redirects smoothly.
 
-Screenshot (Add your own screenshots here)
-Screenshot
+
 Installation
 
 Clone the Repo:textgit clone https://github.com/sravankumarsanaga/doordashBug.git
@@ -58,14 +51,15 @@ Key deps: react-leaflet, leaflet.
 Run Locally:textnpm start
 Opens at http://localhost:3000.
 
-Build for Production:textnpm run build
+Build for Production:npm run build
 
-# Usage
+Usage
 
 Toggle Modes: Use the top-right card to switch "Before Fix" vs. "After Fix".
 Select Peak Zone: Click "Select Downtown Peak Area" (left card) to start navigation.
 Accept Order: Wait 5s for modal; accept to trigger redirect (or bug).
 Observe: Watch car animation and console logs for "En route to...".
+
 Mobile Testing: Resize browser or use DevTools—panels stack vertically.
 
 # Project Structure
@@ -89,11 +83,9 @@ Fix (After Fix): Explicit setNavigationTarget(order.location) in acceptOrder. An
 Console Logs: Monitor for "En route to..." to verify updates.
 
 See Technical Report PDF for detailed analysis (problem, prototype, fullstack recs).
-Technologies
 
+# Technologies
 Frontend: React 18.3.1, Leaflet 1.9.4 (free maps).
 Styling: CSS Modules (App.css) with glassmorphism.
 Icons: Inline SVG for car (no external loads).
 Build: Create React App.
-=======
-
