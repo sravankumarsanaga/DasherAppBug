@@ -44,13 +44,13 @@ Accept order → Route updates to Sunset District; car redirects smoothly.
 
 Installation
 
-Clone the Repo:textgit clone https://github.com/sravankumarsanaga/doordashBug.git
+Clone the Repo: git clone https://github.com/sravankumarsanaga/doordashBug.git
 cd doordashBug
-Install Dependencies:textnpm install
+Install Dependencies: npm install
 Requires: Node.js 14+.
 Key deps: react-leaflet, leaflet.
 
-Run Locally:textnpm start
+Run Locally: npm start
 Opens at http://localhost:3000.
 
 Build for Production:npm run build
