@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # DasherBug
 Doordash Dasher App Navigation Bug 
 
@@ -94,3 +95,7 @@ Frontend: React 18.3.1, Leaflet 1.9.4 (free maps).
 Styling: CSS Modules (App.css) with glassmorphism.
 Icons: Inline SVG for car (no external loads).
 Build: Create React App.
+=======
+# DasherAppBug
+Doordash Dasher App Navigation Bug 
+>>>>>>> ba4547f7f93a01314a9608af728bb64a17aeee63
