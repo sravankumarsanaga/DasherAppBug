@@ -1,3 +1,5 @@
+# Doordash DasherApp Navigation Bug 
+
 A React-based interactive prototype demonstrating a navigation bug in the DoorDash Dasher app and its fix. Built to simulate peak zone selection, order acceptance, and route updates using Leaflet for free mapping. Toggle between "Before Fix" (buggy) and "After Fix" (working) modes to see the difference.
 
 # Table of Contents
