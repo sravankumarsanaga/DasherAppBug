@@ -62,20 +62,6 @@ Observe: Watch car animation and console logs for "En route to...".
 
 Mobile Testing: Resize browser or use DevTools—panels stack vertically.
 
-# Project Structure
-textdoordashBug/
-├── public/
-│   └── index.html          # Entry HTML + fonts/Leaflet CSS
-├── src/
-│   ├── components/         # UI components
-│   │   ├── MapView.js      # Leaflet map with markers/routes/car
-│   │   ├── BuggyDasherApp.js # Buggy mode logic
-│   │   └── FixedDasherApp.js # Fixed mode logic
-│   ├── App.js              # Root with navbar/toggle
-│   ├── App.css             # Global styles (glassmorphism, responsive)
-│   └── index.js            # React entry
-├── package.json            # Dependencies & scripts
-└── README.md               # This file
 
 # Bug & Fix Explanation
 Bug (Before Fix): acceptOrder updates order state but skips setNavigationTarget. Animation effect deps ignore changes, locking to peak coords.
